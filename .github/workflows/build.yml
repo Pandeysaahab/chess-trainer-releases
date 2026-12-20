@@ -1,0 +1,142 @@
+name: Build Chess trainer
+
+# Builds the desktop app for macOS, Windows and Linux from the private code repo
+# (Pandeysaahab/chess-trainer) and, when "publish" is ticked, publishes the installers and
+# latest.json here as a release. The installed apps check this repo for updates.
+#
+# Builds run here because GitHub Actions is free for public repos. Only the finished
+# installers are kept here; the app's code stays in the private repo.
+#
+# Secrets in this repo:
+#   CODE_TOKEN                          fine-grained token: Contents read-only on Pandeysaahab/chess-trainer
+#   TAURI_SIGNING_PRIVATE_KEY           signs the update files
+#   TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch or commit of the code repo to build'
+        default: main
+        required: true
+      publish:
+        description: 'Publish to the downloads page (version from tauri.conf.json)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            name: macos
+            args: --target universal-apple-darwin
+          - platform: windows-latest
+            name: windows
+            args: ''
+          - platform: ubuntu-22.04
+            name: linux
+            args: ''
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: Get the app code
+        uses: actions/checkout@v4
+        with:
+          repository: Pandeysaahab/chess-trainer
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.CODE_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.name == 'macos' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Linux libraries
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev patchelf
+
+      - name: Install Tauri CLI
+        run: npm install
+
+      - name: Assemble the offline app
+        run: python scripts/assemble_desktop.py
+
+      - name: Fetch Stockfish (full engine shipped next to the app)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/fetch_stockfish.py ${{ matrix.name }}
+
+      - name: Build
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          args: ${{ matrix.args }} ${{ secrets.TAURI_SIGNING_PRIVATE_KEY == '' && '--config {"bundle":{"createUpdaterArtifacts":false}}' || '' }}
+          owner: Pandeysaahab
+          repo: chess-trainer-releases
+          releaseCommitish: main
+          tagName: ${{ inputs.publish && 'v__VERSION__' || '' }}
+          releaseName: 'Chess trainer v__VERSION__'
+          releaseBody: |
+            Download the installer for your computer below: Mac `.dmg`, Windows `-setup.exe`, Linux `.AppImage` or `.deb`.
+            If you already have Chess trainer 0.2.0 or later, it updates itself.
+            First launch on a Mac: the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
+          releaseDraft: true
+          includeUpdaterJson: true
+          updaterJsonPreferNsis: true
+
+      - name: Upload installers (test builds)
+        if: ${{ !inputs.publish }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: chess-trainer-${{ matrix.name }}
+          path: |
+            src-tauri/target/**/release/bundle/dmg/*.dmg
+            src-tauri/target/**/release/bundle/msi/*.msi
+            src-tauri/target/**/release/bundle/nsis/*.exe
+            src-tauri/target/**/release/bundle/deb/*.deb
+            src-tauri/target/**/release/bundle/appimage/*.AppImage
+          if-no-files-found: warn
+          retention-days: 7
+
+  publish:
+    # Makes the draft release public once every platform has uploaded.
+    if: ${{ inputs.publish }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the version
+        uses: actions/checkout@v4
+        with:
+          repository: Pandeysaahab/chess-trainer
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.CODE_TOKEN }}
+          persist-credentials: false
+          sparse-checkout: src-tauri/tauri.conf.json
+          sparse-checkout-cone-mode: false
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release edit "v$(jq -r .version src-tauri/tauri.conf.json)" -R Pandeysaahab/chess-trainer-releases --draft=false --latest
