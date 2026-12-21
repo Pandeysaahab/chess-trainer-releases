@@ -1,0 +1,37 @@
+# Adds a "What's new" section, from CHANGELOG.md in the app repo, to every published release that
+# does not have one yet. Run it by hand from the Actions tab. New releases get their notes from build.yml.
+name: Add what's new to past releases
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the changelog
+        uses: actions/checkout@v4
+        with:
+          repository: Pandeysaahab/chess-trainer
+          ref: main
+          token: ${{ secrets.CODE_TOKEN }}
+          persist-credentials: false
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
+      - name: Add what's new to each release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          R=Pandeysaahab/chess-trainer-releases
+          gh api "repos/$R/releases?per_page=100" -q '.[] | select(.draft==false) | .tag_name' | while read -r T; do
+            V=${T#v}
+            NEW=$(awk -v v="## $V" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md | sed '/^$/d')
+            [ -z "$NEW" ] && { echo "no notes for $V"; continue; }
+            OLD=$(gh api "repos/$R/releases/tags/$T" -q .body)
+            case "$OLD" in "## What's new"*) echo "already has notes: $V"; continue;; esac
+            printf "## What's new in %s\n%s\n\n%s\n" "$V" "$NEW" "$OLD" > notes.md
+            gh release edit "$T" -R "$R" --notes-file notes.md
+            echo "added notes: $V"
+          done

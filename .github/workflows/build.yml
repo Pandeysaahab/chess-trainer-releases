@@ -143,9 +143,17 @@ jobs:
           ref: ${{ inputs.ref }}
           token: ${{ secrets.CODE_TOKEN }}
           persist-credentials: false
-          sparse-checkout: src-tauri/tauri.conf.json
+          sparse-checkout: |
+            src-tauri/tauri.conf.json
+            CHANGELOG.md
           sparse-checkout-cone-mode: false
-      - name: Publish the release
+      - name: Publish the release, with what's new from CHANGELOG.md
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release edit "v$(jq -r .version src-tauri/tauri.conf.json)" -R Pandeysaahab/chess-trainer-releases --draft=false --latest
+        run: |
+          V=$(jq -r .version src-tauri/tauri.conf.json)
+          R=Pandeysaahab/chess-trainer-releases
+          NEW=$( [ -f CHANGELOG.md ] && awk -v v="## $V" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md | sed '/^$/d' || true )
+          OLD=$(gh api "repos/$R/releases?per_page=30" -q ".[] | select(.tag_name==\"v$V\") | .body")
+          if [ -n "$NEW" ]; then printf "## What's new in %s\n%s\n\n%s\n" "$V" "$NEW" "$OLD" > notes.md; else printf "%s\n" "$OLD" > notes.md; fi
+          gh release edit "v$V" -R $R --notes-file notes.md --draft=false --latest
