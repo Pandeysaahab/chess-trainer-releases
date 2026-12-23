@@ -187,3 +187,17 @@ jobs:
           PY
           if git diff --no-index --quiet <(gh api "repos/$R/contents/README.md" -q .content | base64 -d) README.md; then exit 0; fi
           gh api -X PUT "repos/$R/contents/README.md" -f message="Front page: what's new in $V" -f sha="$SHA" -f content="$(base64 -w0 README.md)" >/dev/null
+
+  website:
+    # The same version goes online at https://pandeysaahab.github.io/chess-trainer-releases/
+    if: ${{ inputs.publish }}
+    needs: [test, publish]
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/website.yml
+    with:
+      ref: ${{ needs.test.outputs.sha }}
+    secrets:
+      CODE_TOKEN: ${{ secrets.CODE_TOKEN }}
