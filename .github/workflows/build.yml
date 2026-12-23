@@ -4,7 +4,8 @@ name: Build Chess trainer
 # (Pandeysaahab/chess-trainer) and, when "publish" is ticked, publishes the installers and
 # latest.json here as a release. The installed apps check this repo for updates.
 #
-# Builds run here because GitHub Actions is free for public repos. Only the finished
+# Builds run here because GitHub Actions is free for public repos. The tests run first
+# (tests.yml); if any fails, nothing is built or published. Only the finished
 # installers are kept here; the app's code stays in the private repo.
 #
 # Secrets in this repo:
@@ -27,7 +28,15 @@ permissions:
   contents: write
 
 jobs:
+  test:
+    uses: ./.github/workflows/tests.yml
+    with:
+      ref: ${{ inputs.ref }}
+    secrets:
+      CODE_TOKEN: ${{ secrets.CODE_TOKEN }}
+
   build:
+    needs: test
     strategy:
       fail-fast: false
       matrix:
