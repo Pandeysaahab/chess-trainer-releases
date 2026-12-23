@@ -19,6 +19,10 @@ on:
     secrets:
       CODE_TOKEN:
         required: true
+    outputs:
+      sha:
+        description: 'The exact commit that was tested; the build uses the same one'
+        value: ${{ jobs.test.outputs.sha }}
 
 permissions:
   contents: read
@@ -27,6 +31,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      sha: ${{ steps.sha.outputs.sha }}
     steps:
       - name: Get the app code
         uses: actions/checkout@v4
@@ -35,6 +41,9 @@ jobs:
           ref: ${{ inputs.ref }}
           token: ${{ secrets.CODE_TOKEN }}
           persist-credentials: false
+      - name: Pin the commit
+        id: sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
