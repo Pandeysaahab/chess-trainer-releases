@@ -168,3 +168,22 @@ jobs:
           OLD=$(gh api "repos/$R/releases?per_page=30" -q ".[] | select(.tag_name==\"v$V\") | .body")
           if [ -n "$NEW" ]; then printf "## What's new in %s\n%s\n\n%s\n" "$V" "$NEW" "$OLD" > notes.md; else printf "%s\n" "$OLD" > notes.md; fi
           gh release edit "v$V" -R $R --notes-file notes.md --draft=false --latest
+      - name: Show the new version on the front page (README.md)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V=$(jq -r .version src-tauri/tauri.conf.json)
+          R=Pandeysaahab/chess-trainer-releases
+          NEW=$( [ -f CHANGELOG.md ] && awk -v v="## $V" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md | sed '/^$/d' || true )
+          [ -n "$NEW" ] || exit 0
+          gh api "repos/$R/contents/README.md" -q .content | base64 -d > README.md
+          SHA=$(gh api "repos/$R/contents/README.md" -q .sha)
+          printf '## What%ss new in %s\n%s\n\n[All versions and their changes](https://github.com/%s/releases)\n' "'" "$V" "$NEW" "$R" > latest.md
+          python3 - <<'PY'
+          import re
+          s = open('README.md').read(); new = open('latest.md').read()
+          s2 = re.sub(r'<!--latest-->.*?<!--/latest-->', '<!--latest-->\n' + new + '<!--/latest-->', s, flags=re.S)
+          open('README.md', 'w').write(s2)
+          PY
+          if git diff --no-index --quiet <(gh api "repos/$R/contents/README.md" -q .content | base64 -d) README.md; then exit 0; fi
+          gh api -X PUT "repos/$R/contents/README.md" -f message="Front page: what's new in $V" -f sha="$SHA" -f content="$(base64 -w0 README.md)" >/dev/null
