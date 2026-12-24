@@ -23,6 +23,11 @@ on:
         description: 'Publish to the downloads page (version from tauri.conf.json)'
         type: boolean
         default: false
+      mac_runner:
+        description: 'Mac build machine: macos-latest (Apple Silicon) or macos-15-intel when Apple Silicon Macs are busy'
+        type: choice
+        options: [macos-latest, macos-15-intel]
+        default: macos-latest
 
 permissions:
   contents: write
@@ -43,7 +48,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: macos-latest
+          # Apple Silicon by default. If GitHub has no Apple Silicon Macs free ("capacity constraints"),
+          # run again with mac_runner = macos-15-intel: Intel Macs build the same universal app.
+          - platform: ${{ inputs.mac_runner || 'macos-latest' }}
             name: macos
             args: --target universal-apple-darwin
           - platform: windows-latest
