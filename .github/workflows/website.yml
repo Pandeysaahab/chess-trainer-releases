@@ -1,0 +1,58 @@
+name: Website
+
+# Puts the app on GitHub Pages (free for public repos): https://pandeysaahab.github.io/chess-trainer-releases/
+# The build workflow runs this after every publish, with the same tested commit, so the website and
+# the desktop app are always the same version. Run it by hand to put any branch or commit online.
+# Needs, once: Settings, Pages, Source: GitHub Actions.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch or commit of the code repo to put online'
+        default: main
+        required: true
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: true
+    secrets:
+      CODE_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Get the app code
+        uses: actions/checkout@v4
+        with:
+          repository: Pandeysaahab/chess-trainer
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.CODE_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assemble the web app
+        run: |
+          python scripts/assemble_desktop.py --no-piper
+          [ -f scripts/web_extras.py ] && python scripts/web_extras.py dist-desktop || true
+          touch dist-desktop/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-desktop
+      - id: deploy
+        uses: actions/deploy-pages@v4

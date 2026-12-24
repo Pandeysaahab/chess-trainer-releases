@@ -4,6 +4,8 @@
 
 ### [⬇ Download the latest version](https://github.com/Pandeysaahab/chess-trainer-releases/releases/latest)
 
+Or **[play in your browser](https://pandeysaahab.github.io/chess-trainer-releases/)**, with nothing to install. It works on any computer or phone with a modern browser. The desktop app is faster (full multi-core Stockfish) and imports your Chess.com games by itself.
+
 | Your computer | File to download |
 |---|---|
 | Mac (Apple Silicon or Intel) | `.dmg` |
