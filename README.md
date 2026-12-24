@@ -17,13 +17,10 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.6.0
-- Chess trainer is now also a website: pandeysaahab.github.io/chess-trainer-releases. Nothing to install, and it works on any computer or phone with a modern browser. Sign in and your progress and games follow you between the website and the desktop app. The desktop app stays faster (full multi-core Stockfish) and is still the one that imports your Chess.com games by itself.
-- New in Puzzles: From the Polgár book, with the rest of László Polgár's book: 569 miniature games stopped just before the winning blow, 139 simple endgames to win or hold, and 121 combinations from the Polgár sisters' own games. Mate in 1, 2, 3 also gains 8 problems that were missing. Stockfish checked every solution; 49 positions whose book move is not clearly best were left out.
-- Phone-size screens: the tab bar fits, and signing in moved under More.
-- Settings, App & engine has a new About and credits section: Stockfish, Maia, the Lichess puzzles and the other open projects the app is built on, with links.
-- Back up now works in a browser too: it downloads the backup file.
-- Openings opens straight away again. With a big game history, the "Your preparation" table made the page freeze for seconds while it replayed every game; it now compares your games with the courses without replaying them, and builds the table in the background.
+## What's new in 0.6.1
+- Your Chess.com profile picture is used automatically: on your Profile, in the sidebar and next to your name on the board. It is taken from your Chess.com profile and kept up to date. A photo you upload takes its place, and Edit profile has a switch to turn it off.
+- A Brilliant move that lets the opponent promote a pawn is now explained as that, instead of "leaves material to be taken". For example, Be4 in Plaskett's puzzle.
+- Legendary puzzles open at a puzzle rating of 1600 and Brain-melters at 1800. Rated puzzles raise your rating. A section stays open once you reach it, and it is already open if you have solved or started a puzzle there.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
