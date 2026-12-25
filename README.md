@@ -17,8 +17,11 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.6.4
-- Figurine notation, under Settings > Gameplay > Board. Moves in the coach's notes, the engine lines and everywhere else show a small piece instead of a letter, for example ♞f3 instead of Nf3.
+## What's new in 0.6.5
+- Puzzle points and the Puzzle path, a new card in Puzzles. Every rated puzzle you solve cleanly earns points: 15 for easy, 20 for hard and 25 for extra hard, compared with your rating, and a little more in higher tiers. Bonuses come from a streak, a fast solve, your hardest solve yet and every 100 solved. A miss earns nothing and ends the streak.
+- The points climb 8 tiers of 20 levels each, named after transition metals in order of atomic number, from Titanium (Ti 22) to Gold (Au 79), with your pawn on the path. After the last tier you start again with a new pawn colour.
+- Daily quest: solve 3 rated puzzles correctly in a day for 30 bonus points. It replaces the old daily goal of 5 rated puzzles.
+- Rated puzzles now keep coming until you press Stop, instead of stopping after 5.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
