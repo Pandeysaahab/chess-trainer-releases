@@ -17,11 +17,13 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.6.5
-- Puzzle points and the Puzzle path, a new card in Puzzles. Every rated puzzle you solve cleanly earns points: 15 for easy, 20 for hard and 25 for extra hard, compared with your rating, and a little more in higher tiers. Bonuses come from a streak, a fast solve, your hardest solve yet and every 100 solved. A miss earns nothing and ends the streak.
-- The points climb 8 tiers of 20 levels each, named after transition metals in order of atomic number, from Titanium (Ti 22) to Gold (Au 79), with your pawn on the path. After the last tier you start again with a new pawn colour.
-- Daily quest: solve 3 rated puzzles correctly in a day for 30 bonus points. It replaces the old daily goal of 5 rated puzzles.
-- Rated puzzles now keep coming until you press Stop, instead of stopping after 5.
+## What's new in 0.6.6
+- A cleaner screen for rated puzzles. The coach says whose move it is and what the puzzle is about, such as "Take the piece that is doing the defending". Below it are your points, your streak and a bar to the next level, with your rating and a timer at the bottom.
+- Rated puzzles now draw from about 2,200 puzzles instead of about 110.
+- New puzzle settings under Settings > Gameplay > Puzzles: difficulty (Easy, Normal, Hard or Extra hard, all relative to your rating), collect puzzle points, always show my rating, puzzle goals, mistake feedback, hint advice from the coach, and the timer.
+- Puzzles are only called sacrifices when they really are one. Puzzles without a sacrifice now explain the idea instead, for example "The idea: exposed king and fork. You come out 10 points of material ahead, about a queen", followed by what each move does.
+- Fixed: after checkmate, the king no longer spins again every time the board redraws. It tips over once and stays down.
+- Updating is more reliable. Update now shows the download progress right away, uses a fresh copy of the update, says so if the download stalls, and offers Try again and Download from the website if anything goes wrong.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
