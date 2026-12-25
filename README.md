@@ -17,10 +17,8 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.6.1
-- Your Chess.com profile picture is used automatically: on your Profile, in the sidebar and next to your name on the board. It is taken from your Chess.com profile and kept up to date. A photo you upload takes its place, and Edit profile has a switch to turn it off.
-- A Brilliant move that lets the opponent promote a pawn is now explained as that, instead of "leaves material to be taken". For example, Be4 in Plaskett's puzzle.
-- Legendary puzzles open at a puzzle rating of 1600 and Brain-melters at 1800. Rated puzzles raise your rating. A section stays open once you reach it, and it is already open if you have solved or started a puzzle there.
+## What's new in 0.6.4
+- Figurine notation, under Settings > Gameplay > Board. Moves in the coach's notes, the engine lines and everywhere else show a small piece instead of a letter, for example ♞f3 instead of Nf3.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
