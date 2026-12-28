@@ -17,42 +17,24 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.7.5
-### Getting started
-- Added a welcome for new visitors: your experience level, a choice of three coaches, and a guided first puzzle.
-- Added a guided tour of the app, again after you sign in, with a step to connect Chess.com.
-- Added a walkthrough of the review screen the first time you review a game.
-- Added a coach choice and Take the tour again to Settings.
-### Navigation and Home
-- Added a notification when a new game is ready to review. It opens a summary, then Game history and the review.
-- Added Your last game to Home when signed in.
-- Added Check for new games to Game history, to look for new Chess.com games right away.
-- New icons for the sidebar and every puzzle mode.
-- Moved rating goals into the Chess.com rating tiles on Home, replacing the bar to the next hundred.
-- Rebuilt the previews on the Home page for visitors with real boards and moves.
-- Added Morphy's Opera Game to Game review and Legal's mate to a new Lessons and traps preview.
-- Changed Openings to a carousel showing the previous and next openings.
-- Changed Training to a week of different daily plans, ticked off day by day.
-- Changed Puzzles to show a puzzle solved, one missed and sent to the back.
-- Changed Achievements to a points bar that unlocks bronze, silver and gold.
-- Changed Brain games so the one you hover opens with a preview.
-- Added a Get the desktop app link on the website.
-- Moved Your Chess.com ratings to the top of Home when signed in. The stat chips now show only your streak and Puzzle path level.
-- Rating goals are now for rapid, blitz and bullet, up to 3000.
-### Stats and achievements
-- Rebuilt the Achievements page: medals for games played, won, drawn and lost in bullet, blitz and rapid, a Books shelf for the openings you play, and the other groups folded underneath.
-- Added a points bar with Bronze, Silver and Gold ranks.
-- New medal artwork.
-- Rating badges now go up to 2500.
-- Changed Your Elos to horizontal bars on a scale that fits your ratings.
-### Puzzles
-- Added a green +N or red −N next to your rating after a rated puzzle, with the rating counting to its new value.
+## What's new in 0.7.6
 ### Accounts
-- Added an Account window, opened from the sidebar, with Change password and Sign out.
-- Added Delete my account. Type DELETE to confirm. Your progress on this computer stays.
+- Added Unlink to the Chess.com account on the Insights page. You can keep the imported games or remove them.
+- Without an account you can now play the computer, review one game a day, solve the daily puzzle and 5 rated puzzles a day, and try the first lesson of each course and the first opening course. Everything else asks you to make a free account.
+### Play
+- Changed checkmate to match the game end: Checkmate and Winner labels on the two kings, then small badges on their squares. During the label a white outline of the mated king tips onto its side.
+### Stats and achievements
+- Added ten tiers: Bronze, Silver, Gold, Sapphire, Ruby, Emerald, Amethyst, Pearl, Obsidian and Diamond.
+- Games medals and rating badges now use all ten tiers.
+- Books now climb all ten tiers with the number of games you play in that opening, from 1 up to 1,000.
+- Changed the points bar to ten ranks, from Bronze to Diamond.
+### Puzzles
+- Rebuilt the Puzzle path: raised tiles, a shaded pawn, and a real hop to the next level, with a squash on landing, a puff of dust and the finished tile turning green.
+### Navigation and Home
+- Your streak flame now changes colour as the streak grows, with new colours at 7, 14, 30, 50 and 100 days and beyond.
 ### Fixes
-- Fixed rating graphs with tiny labels when shown in a narrow space, like the Puzzles page.
-- Fixed player names overlapping in Game history.
+- Fixed the Insights page stopping partway through drawing, after Your Elos.
+- Fixed the Account button spilling out of the sidebar.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
