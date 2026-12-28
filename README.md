@@ -17,24 +17,9 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.7.6
-### Accounts
-- Added Unlink to the Chess.com account on the Insights page. You can keep the imported games or remove them.
-- Without an account you can now play the computer, review one game a day, solve the daily puzzle and 5 rated puzzles a day, and try the first lesson of each course and the first opening course. Everything else asks you to make a free account.
-### Play
-- Changed checkmate to match the game end: Checkmate and Winner labels on the two kings, then small badges on their squares. During the label a white outline of the mated king tips onto its side.
+## What's new in 0.7.7
 ### Stats and achievements
-- Added ten tiers: Bronze, Silver, Gold, Sapphire, Ruby, Emerald, Amethyst, Pearl, Obsidian and Diamond.
-- Games medals and rating badges now use all ten tiers.
-- Books now climb all ten tiers with the number of games you play in that opening, from 1 up to 1,000.
-- Changed the points bar to ten ranks, from Bronze to Diamond.
-### Puzzles
-- Rebuilt the Puzzle path: raised tiles, a shaded pawn, and a real hop to the next level, with a squash on landing, a puff of dust and the finished tile turning green.
-### Navigation and Home
-- Your streak flame now changes colour as the streak grows, with new colours at 7, 14, 30, 50 and 100 days and beyond.
-### Fixes
-- Fixed the Insights page stopping partway through drawing, after Your Elos.
-- Fixed the Account button spilling out of the sidebar.
+- Added Reset achievements at the bottom of the Achievements page. Medals, books and points start again from zero, counting only from the reset. Your games and progress stay.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
