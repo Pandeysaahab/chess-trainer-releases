@@ -17,15 +17,14 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.7.1
+## What's new in 0.7.2
+### Navigation and Home
+- Added a new Home page for visitors who are not signed in, with moving previews of puzzles, game review, openings and more.
+- Added a personal Home page when signed in, with a greeting and your streak, puzzle rating, Puzzle path level and rapid rating.
+- Added rating goals for rapid, blitz, bullet and puzzles. Raise a goal once you reach it.
+- Fixed: This week now sits next to the Coach's note. The 0.7.0 notes said this had changed, but it hadn't.
 ### Accounts
-- Split the sign-in window into Sign in and Create account tabs.
-- Added a confirm-password box and a Show password option.
-- Added a Check your email step after sign-up, with a Resend button.
-- Added Forgot password.
-- Clearer messages when an email can't be sent or there are too many tries.
-### Misc
-- Shorter release notes, grouped by section.
+- Connecting your Chess.com games now needs an account. Pasting a single game on the Analysis page still works without one.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
