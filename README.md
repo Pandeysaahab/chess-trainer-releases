@@ -17,9 +17,10 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.7.9
+## What's new in 0.7.10
 ### Fixes
-- Fixed rating badges not counting your current rating after Reset achievements. Rating badges now always match your current Chess.com rating after a reset.
+- Changed Reset achievements to clear your list of unlocked medals. Everything you already qualify for unlocks again straight away.
+- Changed game accuracy to the stricter Lichess method. One blunder now costs much more, and games you already reviewed are rescored.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
