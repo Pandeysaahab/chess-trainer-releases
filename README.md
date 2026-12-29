@@ -17,9 +17,10 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.7.7
-### Stats and achievements
-- Added Reset achievements at the bottom of the Achievements page. Medals, books and points start again from zero, counting only from the reset. Your games and progress stay.
+## What's new in 0.7.8
+### Fixes
+- Fixed the Puzzle path box on Home showing its label and level side by side.
+- Changed rating goals to show two bars: progress since you set the goal, and progress over the last 30 days.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
