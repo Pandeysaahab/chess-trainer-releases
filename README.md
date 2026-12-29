@@ -17,10 +17,9 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.7.8
+## What's new in 0.7.9
 ### Fixes
-- Fixed the Puzzle path box on Home showing its label and level side by side.
-- Changed rating goals to show two bars: progress since you set the goal, and progress over the last 30 days.
+- Fixed rating badges not counting your current rating after Reset achievements. Rating badges now always match your current Chess.com rating after a reset.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
