@@ -17,10 +17,13 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.7.12
+## What's new in 0.7.13
 ### Fixes
-- Fixed a large empty gap in the Chess.com puzzle of the day when Chess.com can't be reached.
-- Fixed rating changes crowding the ratings on your profile in narrow windows.
+- Fixed text that was hard or impossible to read in light mode, including the profile ratings, rating rings and pop-ups.
+- Fixed medals showing as black circles instead of their tier colour.
+- Fixed book progress bars using the next tier's colour.
+- Fixed "Openings" being cut off in the sidebar in smaller windows.
+- Fixed the Today's training cards leaving an empty slot.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
