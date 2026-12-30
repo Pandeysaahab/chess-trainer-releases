@@ -17,9 +17,10 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.7.11
+## What's new in 0.7.12
 ### Fixes
-- Fixed the guided tour opening on top of What's new.
+- Fixed a large empty gap in the Chess.com puzzle of the day when Chess.com can't be reached.
+- Fixed rating changes crowding the ratings on your profile in narrow windows.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
