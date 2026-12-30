@@ -17,10 +17,9 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.7.10
+## What's new in 0.7.11
 ### Fixes
-- Changed Reset achievements to clear your list of unlocked medals. Everything you already qualify for unlocks again straight away.
-- Changed game accuracy to the stricter Lichess method. One blunder now costs much more, and games you already reviewed are rescored.
+- Fixed the guided tour opening on top of What's new.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
