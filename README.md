@@ -17,13 +17,9 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.7.13
+## What's new in 0.7.14
 ### Fixes
-- Fixed text that was hard or impossible to read in light mode, including the profile ratings, rating rings and pop-ups.
-- Fixed medals showing as black circles instead of their tier colour.
-- Fixed book progress bars using the next tier's colour.
-- Fixed "Openings" being cut off in the sidebar in smaller windows.
-- Fixed the Today's training cards leaving an empty slot.
+- Fixed a new game against a bot showing "won by resignation" after your first move.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
