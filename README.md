@@ -17,12 +17,11 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.7.16
+## What's new in 0.7.17
 ### Fixes
-- Fixed the menu bar knight on Mac being hard to see. It now shows white on a dark menu bar and black on a light one.
-- Fixed the Puzzle path window being cut off on smaller screens.
-- Fixed "Openings" being cut off by its tag in the sidebar.
-- Fixed the missing board picture under "How to set up the board".
+- Fixed long usernames running out of the profile header.
+- Fixed an empty results table on the profile before your Chess.com stats load.
+- Changed the name of the setting for slower computers to Lite mode, so it isn't confused with the light theme.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
