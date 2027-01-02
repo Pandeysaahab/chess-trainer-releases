@@ -17,10 +17,9 @@ Once installed, the app updates itself.
 **First launch on a Mac:** the app is not signed by Apple yet. If macOS blocks it, open System Settings, then Privacy & Security, and click Open Anyway.
 
 <!--latest-->
-## What's new in 0.7.19
-### Navigation and Home
-- Added a 2-day grace for your streak. Miss up to 2 days in a row and it's frozen, shown with a blue flame, instead of resetting.
-- Added a streak card with your last five days to the form panel.
+## What's new in 0.7.20
+### Misc
+- Changed the icons in the sidebar, puzzle modes and buttons to a cleaner, matching set.
 
 [All versions and their changes](https://github.com/Pandeysaahab/chess-trainer-releases/releases)
 <!--/latest-->
